@@ -1,0 +1,188 @@
+@use './variables' as vars;
+
+// Flexbox mixins
+@mixin vna-flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin vna-flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@mixin vna-flex-start {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+@mixin vna-flex-end {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+@mixin vna-flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+// Responsive breakpoints
+@mixin vna-respond-to($breakpoint) {
+  @if $breakpoint == 'sm' {
+    @media (min-width: vars.$vna-breakpoint-sm) {
+      @content;
+    }
+  } @else if $breakpoint == 'md' {
+    @media (min-width: vars.$vna-breakpoint-md) {
+      @content;
+    }
+  } @else if $breakpoint == 'lg' {
+    @media (min-width: vars.$vna-breakpoint-lg) {
+      @content;
+    }
+  } @else if $breakpoint == 'xl' {
+    @media (min-width: vars.$vna-breakpoint-xl) {
+      @content;
+    }
+  } @else if $breakpoint == '2xl' {
+    @media (min-width: vars.$vna-breakpoint-2xl) {
+      @content;
+    }
+  }
+}
+
+// Truncate text
+@mixin vna-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// Multi-line truncate
+@mixin vna-line-clamp($lines) {
+  display: -webkit-box;
+  -webkit-line-clamp: $lines;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+// Transitions
+@mixin vna-transition($properties...) {
+  transition-property: $properties;
+  transition-duration: vars.$vna-transition-base;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+// Reset button styles
+@mixin vna-button-reset {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  outline: none;
+
+  &:focus {
+    outline: none;
+  }
+}
+
+// Focus ring
+@mixin vna-focus-ring($color: vars.$vna-primary-500) {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+
+  &:focus-visible {
+    outline: 2px solid $color;
+    outline-offset: 2px;
+  }
+}
+
+// Scroll styling
+@mixin vna-custom-scrollbar {
+  &::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: vars.$vna-gray-100;
+    border-radius: vars.$vna-radius-base;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: vars.$vna-gray-400;
+    border-radius: vars.$vna-radius-base;
+
+    &:hover {
+      background: vars.$vna-gray-500;
+    }
+  }
+}
+
+// Aspect ratio
+@mixin vna-aspect-ratio($width, $height) {
+  position: relative;
+
+  &::before {
+    content: '';
+    display: block;
+    padding-top: ($height / $width) * 100%;
+  }
+
+  > * {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+// Container
+@mixin vna-container {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: vars.$vna-spacing-4;
+  padding-right: vars.$vna-spacing-4;
+
+  @include vna-respond-to('sm') {
+    max-width: vars.$vna-breakpoint-sm;
+  }
+
+  @include vna-respond-to('md') {
+    max-width: vars.$vna-breakpoint-md;
+  }
+
+  @include vna-respond-to('lg') {
+    max-width: vars.$vna-breakpoint-lg;
+  }
+
+  @include vna-respond-to('xl') {
+    max-width: vars.$vna-breakpoint-xl;
+  }
+
+  @include vna-respond-to('2xl') {
+    max-width: vars.$vna-breakpoint-2xl;
+  }
+}
+
+// Visually hidden (for accessibility)
+@mixin vna-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}

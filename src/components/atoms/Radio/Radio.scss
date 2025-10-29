@@ -1,0 +1,58 @@
+@use '@styles/variables' as vars;
+@use '@styles/mixins' as mixins;
+
+.vna-radio {
+  display: inline-flex;
+  align-items: center;
+  gap: vars.$vna-spacing-2;
+  cursor: pointer;
+
+  &__input {
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border: 2px solid vars.$vna-gray-300;
+    border-radius: 50%;
+    cursor: pointer;
+    position: relative;
+    @include mixins.vna-transition(border-color, background-color);
+
+    &:hover:not(:disabled) {
+      border-color: vars.$vna-primary-500;
+    }
+
+    &:checked {
+      border-color: vars.$vna-primary-600;
+      background-color: #ffffff;
+
+      &::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background-color: vars.$vna-primary-600;
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid vars.$vna-primary-500;
+      outline-offset: 2px;
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+  }
+
+  &__label {
+    cursor: pointer;
+    font-size: vars.$vna-font-size-base;
+    color: vars.$vna-gray-900;
+    user-select: none;
+  }
+}

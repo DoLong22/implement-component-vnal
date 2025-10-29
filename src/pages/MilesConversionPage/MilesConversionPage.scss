@@ -1,0 +1,91 @@
+@use '@styles/variables' as vars;
+@use '@styles/mixins' as mixins;
+
+.vna-miles-conversion-page {
+  min-height: calc(100vh - 64px);
+  background-color: vars.$vna-gray-50;
+  padding: vars.$vna-spacing-4 0;
+
+  @include mixins.vna-respond-to('md') {
+    padding: vars.$vna-spacing-8 0;
+  }
+
+  &__header {
+    margin-bottom: vars.$vna-spacing-4;
+
+    @include mixins.vna-respond-to('md') {
+      margin-bottom: vars.$vna-spacing-6;
+    }
+
+    h1 {
+      font-size: vars.$vna-font-size-2xl;
+
+      @include mixins.vna-respond-to('md') {
+        font-size: vars.$vna-font-size-3xl;
+      }
+    }
+  }
+
+  &__loyalty-card {
+    margin-bottom: vars.$vna-spacing-6;
+
+    @include mixins.vna-respond-to('md') {
+      margin-bottom: vars.$vna-spacing-8;
+    }
+  }
+
+  &__card-placeholder {
+    background: linear-gradient(135deg, vars.$vna-primary-500 0%, vars.$vna-primary-700 100%);
+    padding: vars.$vna-spacing-5;
+    border-radius: vars.$vna-radius-lg;
+    color: #ffffff;
+    box-shadow: vars.$vna-shadow-lg;
+
+    @include mixins.vna-respond-to('md') {
+      padding: vars.$vna-spacing-8;
+      border-radius: vars.$vna-radius-xl;
+    }
+
+    .vna-text {
+      color: #ffffff;
+    }
+  }
+
+  &__section {
+    background-color: #ffffff;
+    padding: vars.$vna-spacing-4;
+    border-radius: vars.$vna-radius-lg;
+    margin-bottom: vars.$vna-spacing-4;
+    box-shadow: vars.$vna-shadow-sm;
+
+    @include mixins.vna-respond-to('md') {
+      padding: vars.$vna-spacing-6;
+      border-radius: vars.$vna-radius-xl;
+      margin-bottom: vars.$vna-spacing-6;
+    }
+  }
+
+  &__section-title {
+    margin-bottom: vars.$vna-spacing-3;
+    color: vars.$vna-gray-900;
+    font-size: vars.$vna-font-size-lg;
+
+    @include mixins.vna-respond-to('md') {
+      margin-bottom: vars.$vna-spacing-4;
+      font-size: vars.$vna-font-size-xl;
+    }
+  }
+
+  &__current-selection {
+    background-color: #ffffff;
+    padding: vars.$vna-spacing-3;
+    border-radius: vars.$vna-radius-md;
+    text-align: center;
+    box-shadow: vars.$vna-shadow-sm;
+
+    @include mixins.vna-respond-to('md') {
+      padding: vars.$vna-spacing-4;
+      border-radius: vars.$vna-radius-lg;
+    }
+  }
+}

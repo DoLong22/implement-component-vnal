@@ -1,0 +1,70 @@
+@use '@styles/variables' as vars;
+@use '@styles/mixins' as mixins;
+
+.vna-radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: vars.$vna-spacing-2;
+
+  @include mixins.vna-respond-to('md') {
+    gap: vars.$vna-spacing-3;
+  }
+
+  &__label {
+    display: block;
+    color: vars.$vna-gray-900;
+    font-size: vars.$vna-font-size-sm;
+
+    @include mixins.vna-respond-to('md') {
+      font-size: vars.$vna-font-size-base;
+    }
+  }
+
+  &__options {
+    display: flex;
+    gap: vars.$vna-spacing-2;
+    flex-direction: column; // Always vertical on mobile
+
+    @include mixins.vna-respond-to('md') {
+      gap: vars.$vna-spacing-3;
+    }
+  }
+
+  // Vertical layout
+  &--vertical &__options {
+    flex-direction: column;
+  }
+
+  // Horizontal layout - only on tablet and up
+  &--horizontal &__options {
+    @include mixins.vna-respond-to('md') {
+      flex-direction: row;
+    }
+  }
+
+  &__option {
+    // Full width on mobile
+    width: 100%;
+
+    @include mixins.vna-respond-to('md') {
+      flex: 1;
+      width: auto;
+    }
+  }
+
+  &__default-option {
+    display: flex;
+    align-items: center;
+    gap: vars.$vna-spacing-2;
+    cursor: pointer;
+
+    input[type='radio'] {
+      cursor: pointer;
+    }
+
+    span {
+      font-size: vars.$vna-font-size-base;
+      color: vars.$vna-gray-900;
+    }
+  }
+}

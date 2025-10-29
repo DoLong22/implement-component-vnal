@@ -1,0 +1,116 @@
+// Colors
+$vna-primary-50: #f0f9ff;
+$vna-primary-100: #e0f2fe;
+$vna-primary-200: #bae6fd;
+$vna-primary-300: #7dd3fc;
+$vna-primary-400: #38bdf8;
+$vna-primary-500: #0ea5e9;
+$vna-primary-600: #0284c7;
+$vna-primary-700: #0369a1;
+$vna-primary-800: #075985;
+$vna-primary-900: #0c4a6e;
+
+$vna-secondary-50: #fdf4ff;
+$vna-secondary-100: #fae8ff;
+$vna-secondary-200: #f5d0fe;
+$vna-secondary-300: #f0abfc;
+$vna-secondary-400: #e879f9;
+$vna-secondary-500: #d946ef;
+$vna-secondary-600: #c026d3;
+$vna-secondary-700: #a21caf;
+$vna-secondary-800: #86198f;
+$vna-secondary-900: #701a75;
+
+$vna-gray-50: #f9fafb;
+$vna-gray-100: #f3f4f6;
+$vna-gray-200: #e5e7eb;
+$vna-gray-300: #d1d5db;
+$vna-gray-400: #9ca3af;
+$vna-gray-500: #6b7280;
+$vna-gray-600: #4b5563;
+$vna-gray-700: #374151;
+$vna-gray-800: #1f2937;
+$vna-gray-900: #111827;
+
+$vna-success: #10b981;
+$vna-warning: #f59e0b;
+$vna-error: #ef4444;
+$vna-info: #3b82f6;
+
+// Typography
+$vna-font-family-base: 'Inter', system-ui, -apple-system, sans-serif;
+$vna-font-family-heading: 'Poppins', system-ui, -apple-system, sans-serif;
+
+$vna-font-size-xs: 0.75rem;     // 12px
+$vna-font-size-sm: 0.875rem;    // 14px
+$vna-font-size-base: 1rem;      // 16px
+$vna-font-size-lg: 1.125rem;    // 18px
+$vna-font-size-xl: 1.25rem;     // 20px
+$vna-font-size-2xl: 1.5rem;     // 24px
+$vna-font-size-3xl: 1.875rem;   // 30px
+$vna-font-size-4xl: 2.25rem;    // 36px
+$vna-font-size-5xl: 3rem;       // 48px
+
+$vna-font-weight-light: 300;
+$vna-font-weight-normal: 400;
+$vna-font-weight-medium: 500;
+$vna-font-weight-semibold: 600;
+$vna-font-weight-bold: 700;
+$vna-font-weight-extrabold: 800;
+
+$vna-line-height-tight: 1.25;
+$vna-line-height-normal: 1.5;
+$vna-line-height-relaxed: 1.75;
+
+// Spacing
+$vna-spacing-0: 0;
+$vna-spacing-1: 0.25rem;   // 4px
+$vna-spacing-2: 0.5rem;    // 8px
+$vna-spacing-3: 0.75rem;   // 12px
+$vna-spacing-4: 1rem;      // 16px
+$vna-spacing-5: 1.25rem;   // 20px
+$vna-spacing-6: 1.5rem;    // 24px
+$vna-spacing-8: 2rem;      // 32px
+$vna-spacing-10: 2.5rem;   // 40px
+$vna-spacing-12: 3rem;     // 48px
+$vna-spacing-16: 4rem;     // 64px
+$vna-spacing-20: 5rem;     // 80px
+$vna-spacing-24: 6rem;     // 96px
+
+// Border Radius
+$vna-radius-none: 0;
+$vna-radius-sm: 0.125rem;  // 2px
+$vna-radius-base: 0.25rem; // 4px
+$vna-radius-md: 0.375rem;  // 6px
+$vna-radius-lg: 0.5rem;    // 8px
+$vna-radius-xl: 0.75rem;   // 12px
+$vna-radius-2xl: 1rem;     // 16px
+$vna-radius-full: 9999px;
+
+// Shadows
+$vna-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+$vna-shadow-base: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+$vna-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+$vna-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+$vna-shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+
+// Transitions
+$vna-transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+$vna-transition-base: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+$vna-transition-slow: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+
+// Breakpoints
+$vna-breakpoint-sm: 640px;
+$vna-breakpoint-md: 768px;
+$vna-breakpoint-lg: 1024px;
+$vna-breakpoint-xl: 1280px;
+$vna-breakpoint-2xl: 1536px;
+
+// Z-index
+$vna-z-dropdown: 1000;
+$vna-z-sticky: 1020;
+$vna-z-fixed: 1030;
+$vna-z-modal-backdrop: 1040;
+$vna-z-modal: 1050;
+$vna-z-popover: 1060;
+$vna-z-tooltip: 1070;

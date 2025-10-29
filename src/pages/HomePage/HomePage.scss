@@ -1,0 +1,53 @@
+@use '@styles/variables' as vars;
+@use '@styles/mixins' as mixins;
+
+.vna-home-page {
+  &__hero {
+    @include mixins.vna-flex-column;
+    align-items: center;
+    gap: vars.$vna-spacing-6;
+    padding: vars.$vna-spacing-20 0;
+  }
+
+  &__title {
+    font-size: vars.$vna-font-size-5xl;
+    color: vars.$vna-gray-900;
+
+    @include mixins.vna-respond-to('md') {
+      font-size: 4rem;
+    }
+  }
+
+  &__subtitle {
+    max-width: 600px;
+  }
+
+  &__actions {
+    display: flex;
+    gap: vars.$vna-spacing-4;
+    margin-top: vars.$vna-spacing-4;
+
+    @include mixins.vna-respond-to('sm') {
+      flex-direction: row;
+    }
+  }
+
+  &__features {
+    padding: vars.$vna-spacing-12 0;
+  }
+
+  &__features-grid {
+    display: grid;
+    gap: vars.$vna-spacing-6;
+    grid-template-columns: 1fr;
+
+    @include mixins.vna-respond-to('md') {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  &__feature-title {
+    margin-bottom: vars.$vna-spacing-2;
+    color: vars.$vna-primary-600;
+  }
+}

@@ -1,0 +1,86 @@
+@use '@styles/variables' as vars;
+
+.vna-text {
+  margin: 0;
+  font-family: vars.$vna-font-family-base;
+
+  // Sizes
+  &--xs {
+    font-size: vars.$vna-font-size-xs;
+  }
+
+  &--sm {
+    font-size: vars.$vna-font-size-sm;
+  }
+
+  &--base {
+    font-size: vars.$vna-font-size-base;
+  }
+
+  &--lg {
+    font-size: vars.$vna-font-size-lg;
+  }
+
+  &--xl {
+    font-size: vars.$vna-font-size-xl;
+  }
+
+  // Weights
+  &--light {
+    font-weight: vars.$vna-font-weight-light;
+  }
+
+  &--normal {
+    font-weight: vars.$vna-font-weight-normal;
+  }
+
+  &--medium {
+    font-weight: vars.$vna-font-weight-medium;
+  }
+
+  &--semibold {
+    font-weight: vars.$vna-font-weight-semibold;
+  }
+
+  &--bold {
+    font-weight: vars.$vna-font-weight-bold;
+  }
+
+  // Colors
+  &--primary {
+    color: vars.$vna-primary-600;
+  }
+
+  &--secondary {
+    color: vars.$vna-secondary-600;
+  }
+
+  &--gray {
+    color: vars.$vna-gray-700;
+  }
+
+  &--success {
+    color: vars.$vna-success;
+  }
+
+  &--warning {
+    color: vars.$vna-warning;
+  }
+
+  &--error {
+    color: vars.$vna-error;
+  }
+
+  // Alignment
+  &--left {
+    text-align: left;
+  }
+
+  &--center {
+    text-align: center;
+  }
+
+  &--right {
+    text-align: right;
+  }
+}

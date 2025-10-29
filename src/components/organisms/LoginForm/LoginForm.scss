@@ -1,0 +1,16 @@
+@use '@styles/variables' as vars;
+
+.vna-login-form {
+  max-width: 400px;
+  width: 100%;
+
+  &__subtitle {
+    margin-top: vars.$vna-spacing-2;
+  }
+
+  &__fields {
+    display: flex;
+    flex-direction: column;
+    gap: vars.$vna-spacing-4;
+  }
+}

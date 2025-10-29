@@ -1,0 +1,87 @@
+@use '@styles/variables' as vars;
+@use '@styles/mixins' as mixins;
+
+.vna-card {
+  background-color: #ffffff;
+  border-radius: vars.$vna-radius-lg;
+  border: 1px solid vars.$vna-gray-200;
+  @include mixins.vna-transition(box-shadow, transform);
+
+  // Padding variants
+  &--padding-none {
+    padding: 0;
+  }
+
+  &--padding-sm {
+    padding: vars.$vna-spacing-3;
+  }
+
+  &--padding-md {
+    padding: vars.$vna-spacing-4;
+  }
+
+  &--padding-lg {
+    padding: vars.$vna-spacing-6;
+  }
+
+  // Shadow variants
+  &--shadow-none {
+    box-shadow: none;
+  }
+
+  &--shadow-sm {
+    box-shadow: vars.$vna-shadow-sm;
+  }
+
+  &--shadow-md {
+    box-shadow: vars.$vna-shadow-md;
+  }
+
+  &--shadow-lg {
+    box-shadow: vars.$vna-shadow-lg;
+  }
+
+  // Interactive states
+  &--hoverable:hover {
+    box-shadow: vars.$vna-shadow-lg;
+    transform: translateY(-2px);
+  }
+
+  &--clickable {
+    cursor: pointer;
+  }
+
+  // Card sections
+  &__header {
+    padding-bottom: vars.$vna-spacing-4;
+    border-bottom: 1px solid vars.$vna-gray-200;
+
+    &:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+  }
+
+  &__body {
+    padding-top: vars.$vna-spacing-4;
+    padding-bottom: vars.$vna-spacing-4;
+
+    &:first-child {
+      padding-top: 0;
+    }
+
+    &:last-child {
+      padding-bottom: 0;
+    }
+  }
+
+  &__footer {
+    padding-top: vars.$vna-spacing-4;
+    border-top: 1px solid vars.$vna-gray-200;
+
+    &:first-child {
+      padding-top: 0;
+      border-top: none;
+    }
+  }
+}

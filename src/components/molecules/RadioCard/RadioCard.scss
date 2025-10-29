@@ -1,0 +1,183 @@
+@use '@styles/variables' as vars;
+@use '@styles/mixins' as mixins;
+
+.vna-radio-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: vars.$vna-spacing-3;
+  gap: vars.$vna-spacing-2;
+  isolation: isolate;
+  border-radius: vars.$vna-radius-lg;
+  cursor: pointer;
+  overflow: hidden;
+  min-height: 70px;
+  @include mixins.vna-transition(border-color, box-shadow);
+
+  // Tablet and up
+  @include mixins.vna-respond-to('md') {
+    padding: 20px;
+    gap: 12px;
+    border-radius: 16px;
+    min-height: 84px;
+  }
+
+  // Background image (bottom layer)
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: url('/images/background-radio-card.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: -2;
+  }
+
+  // Overlay color layer (với opacity để nhìn thấy background)
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(242, 247, 249, 0.85);
+    z-index: -1;
+    @include mixins.vna-transition(background-color);
+  }
+
+  // Default state (unchecked)
+  border: 2px solid #DCDCDC;
+
+  &:hover:not(&--disabled) {
+    border-color: #99C3CE;
+
+    &::after {
+      background-color: rgba(229, 240, 243, 0.85);
+    }
+  }
+
+  &--checked {
+    border: 2px solid #99C3CE;
+
+    &::after {
+      background-color: rgba(204, 225, 231, 0.85);
+    }
+
+    &:hover {
+      border-color: #7AB3C1;
+    }
+  }
+
+  &--disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  &__input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+
+  &__content {
+    display: flex;
+    align-items: center;
+    gap: vars.$vna-spacing-2;
+    flex: 1;
+    position: relative;
+    z-index: 1;
+
+    @include mixins.vna-respond-to('md') {
+      gap: 12px;
+    }
+  }
+
+  &__icon-wrapper {
+    @include mixins.vna-flex-center;
+    width: 40px;
+    height: 40px;
+    background-color: #ffffff;
+    border-radius: vars.$vna-radius-md;
+    flex-shrink: 0;
+
+    @include mixins.vna-respond-to('md') {
+      width: 48px;
+      height: 48px;
+      border-radius: vars.$vna-radius-lg;
+    }
+  }
+
+  &__text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex: 1;
+    min-width: 0; // Allow text to shrink
+
+    @include mixins.vna-respond-to('md') {
+      gap: vars.$vna-spacing-1;
+    }
+  }
+
+  &__description {
+    line-height: 1.2;
+    font-size: 0.6875rem; // 11px on mobile
+
+    @include mixins.vna-respond-to('md') {
+      font-size: vars.$vna-font-size-xs; // 12px on tablet+
+    }
+  }
+
+  &__label {
+    line-height: 1.3;
+    font-size: 0.875rem; // 14px on mobile
+
+    @include mixins.vna-respond-to('md') {
+      font-size: vars.$vna-font-size-base; // 16px on tablet+
+    }
+  }
+
+  &__radio {
+    @include mixins.vna-flex-center;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+  }
+
+  &__radio-indicator {
+    width: 20px;
+    height: 20px;
+    border: 2px solid vars.$vna-gray-300;
+    border-radius: 50%;
+    position: relative;
+    @include mixins.vna-transition(border-color, background-color);
+
+    .vna-radio-card--checked & {
+      border-color: vars.$vna-primary-600;
+      background-color: #ffffff;
+
+      &::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background-color: vars.$vna-primary-600;
+      }
+    }
+
+    .vna-radio-card:hover:not(.vna-radio-card--disabled) & {
+      border-color: vars.$vna-primary-500;
+    }
+  }
+}

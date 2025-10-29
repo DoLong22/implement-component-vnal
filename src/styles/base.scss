@@ -1,0 +1,131 @@
+@use './variables' as vars;
+@use './mixins' as mixins;
+
+// Base styles with vna- prefix
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  font-family: vars.$vna-font-family-base;
+  font-size: vars.$vna-font-size-base;
+  font-weight: vars.$vna-font-weight-normal;
+  line-height: vars.$vna-line-height-normal;
+  color: vars.$vna-gray-900;
+  background-color: #ffffff;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+  font-family: vars.$vna-font-family-heading;
+  font-weight: vars.$vna-font-weight-semibold;
+  line-height: vars.$vna-line-height-tight;
+  color: vars.$vna-gray-900;
+}
+
+.vna-h1 {
+  font-size: vars.$vna-font-size-5xl;
+}
+
+.vna-h2 {
+  font-size: vars.$vna-font-size-4xl;
+}
+
+.vna-h3 {
+  font-size: vars.$vna-font-size-3xl;
+}
+
+.vna-h4 {
+  font-size: vars.$vna-font-size-2xl;
+}
+
+.vna-h5 {
+  font-size: vars.$vna-font-size-xl;
+}
+
+.vna-h6 {
+  font-size: vars.$vna-font-size-lg;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: vars.$vna-primary-600;
+  text-decoration: none;
+  @include mixins.vna-transition(color);
+
+  &:hover {
+    color: vars.$vna-primary-700;
+  }
+
+  &:focus-visible {
+    outline: 2px solid vars.$vna-primary-500;
+    outline-offset: 2px;
+  }
+}
+
+button {
+  font-family: inherit;
+}
+
+img, svg {
+  display: block;
+  max-width: 100%;
+}
+
+// Utility classes with vna- prefix
+.vna-container {
+  @include mixins.vna-container;
+}
+
+.vna-visually-hidden {
+  @include mixins.vna-visually-hidden;
+}
+
+.vna-truncate {
+  @include mixins.vna-truncate;
+}
+
+.vna-custom-scrollbar {
+  @include mixins.vna-custom-scrollbar;
+}
+
+// Layout utilities
+.vna-flex {
+  display: flex;
+}
+
+.vna-flex-center {
+  @include mixins.vna-flex-center;
+}
+
+.vna-flex-between {
+  @include mixins.vna-flex-between;
+}
+
+.vna-flex-start {
+  @include mixins.vna-flex-start;
+}
+
+.vna-flex-end {
+  @include mixins.vna-flex-end;
+}
+
+.vna-flex-column {
+  @include mixins.vna-flex-column;
+}
+
+.vna-grid {
+  display: grid;
+}

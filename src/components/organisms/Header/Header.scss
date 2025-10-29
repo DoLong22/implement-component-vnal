@@ -1,0 +1,59 @@
+@use '@styles/variables' as vars;
+@use '@styles/mixins' as mixins;
+
+.vna-header {
+  position: sticky;
+  top: 0;
+  z-index: vars.$vna-z-sticky;
+  background-color: #ffffff;
+  border-bottom: 1px solid vars.$vna-gray-200;
+  box-shadow: vars.$vna-shadow-sm;
+
+  &__container {
+    @include mixins.vna-container;
+    @include mixins.vna-flex-between;
+    height: 64px;
+    gap: vars.$vna-spacing-8;
+  }
+
+  &__logo {
+    @include mixins.vna-flex-center;
+    flex-shrink: 0;
+  }
+
+  &__nav {
+    @include mixins.vna-flex-start;
+    gap: vars.$vna-spacing-1;
+    flex: 1;
+  }
+
+  &__nav-item {
+    padding: vars.$vna-spacing-2 vars.$vna-spacing-4;
+    font-size: vars.$vna-font-size-base;
+    font-weight: vars.$vna-font-weight-medium;
+    color: vars.$vna-gray-700;
+    text-decoration: none;
+    border-radius: vars.$vna-radius-md;
+    @include mixins.vna-transition(background-color, color);
+
+    &:hover {
+      background-color: vars.$vna-gray-100;
+      color: vars.$vna-gray-900;
+    }
+
+    &--active {
+      color: vars.$vna-primary-600;
+      background-color: vars.$vna-primary-50;
+
+      &:hover {
+        background-color: vars.$vna-primary-100;
+      }
+    }
+  }
+
+  &__actions {
+    @include mixins.vna-flex-end;
+    gap: vars.$vna-spacing-3;
+    flex-shrink: 0;
+  }
+}

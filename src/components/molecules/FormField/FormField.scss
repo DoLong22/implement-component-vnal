@@ -1,0 +1,22 @@
+@use '@styles/variables' as vars;
+
+.vna-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: vars.$vna-spacing-2;
+
+  &__label {
+    display: block;
+    cursor: pointer;
+  }
+
+  &__required {
+    color: vars.$vna-error;
+    margin-left: vars.$vna-spacing-1;
+  }
+
+  &__helper {
+    display: block;
+    margin-top: -#{vars.$vna-spacing-1};
+  }
+}

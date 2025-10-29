@@ -1,0 +1,47 @@
+@use '@styles/variables' as vars;
+@use '@styles/mixins' as mixins;
+
+.vna-icon {
+  @include mixins.vna-flex-center;
+  flex-shrink: 0;
+  display: inline-flex;
+
+  // Sizes
+  &--sm {
+    width: 20px;
+    height: 20px;
+  }
+
+  &--md {
+    width: 24px;
+    height: 24px;
+  }
+
+  &--lg {
+    width: 32px;
+    height: 32px;
+  }
+
+  // Colors
+  &--primary {
+    color: vars.$vna-primary-600;
+  }
+
+  &--secondary {
+    color: vars.$vna-secondary-600;
+  }
+
+  &--gray {
+    color: vars.$vna-gray-600;
+  }
+
+  &--inherit {
+    color: inherit;
+  }
+
+  &__image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+}

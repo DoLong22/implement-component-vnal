@@ -1,0 +1,96 @@
+@use '@styles/variables' as vars;
+@use '@styles/mixins' as mixins;
+
+.vna-input-wrapper {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+
+  &--full-width {
+    width: 100%;
+  }
+
+  &--has-left-icon .vna-input {
+    padding-left: vars.$vna-spacing-10;
+  }
+
+  &--has-right-icon .vna-input {
+    padding-right: vars.$vna-spacing-10;
+  }
+
+  &--error .vna-input {
+    border-color: vars.$vna-error;
+
+    &:focus {
+      border-color: vars.$vna-error;
+      box-shadow: 0 0 0 3px rgba(vars.$vna-error, 0.1);
+    }
+  }
+
+  &--disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.vna-input {
+  width: 100%;
+  height: 40px;
+  padding: vars.$vna-spacing-3 vars.$vna-spacing-4;
+  font-family: vars.$vna-font-family-base;
+  font-size: vars.$vna-font-size-base;
+  line-height: vars.$vna-line-height-normal;
+  color: vars.$vna-gray-900;
+  background-color: #ffffff;
+  border: 1px solid vars.$vna-gray-300;
+  border-radius: vars.$vna-radius-md;
+  @include mixins.vna-transition(border-color, box-shadow);
+
+  &::placeholder {
+    color: vars.$vna-gray-400;
+  }
+
+  &:hover:not(:disabled) {
+    border-color: vars.$vna-gray-400;
+  }
+
+  &:focus {
+    outline: none;
+    border-color: vars.$vna-primary-500;
+    box-shadow: 0 0 0 3px rgba(vars.$vna-primary-500, 0.1);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    background-color: vars.$vna-gray-50;
+  }
+
+  &__icon {
+    position: absolute;
+    top: 0;
+    @include mixins.vna-flex-center;
+    height: 40px;
+    color: vars.$vna-gray-400;
+    pointer-events: none;
+
+    &--left {
+      left: vars.$vna-spacing-3;
+    }
+
+    &--right {
+      right: vars.$vna-spacing-3;
+    }
+
+    svg {
+      width: 20px;
+      height: 20px;
+    }
+  }
+
+  &__error {
+    display: block;
+    margin-top: vars.$vna-spacing-1;
+    font-size: vars.$vna-font-size-sm;
+    color: vars.$vna-error;
+  }
+}

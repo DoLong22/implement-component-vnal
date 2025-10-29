@@ -1,0 +1,165 @@
+@use '@styles/variables' as vars;
+@use '@styles/mixins' as mixins;
+
+.vna-button {
+  @include mixins.vna-button-reset;
+  @include mixins.vna-flex-center;
+  @include mixins.vna-transition(background-color, border-color, color, opacity);
+
+  position: relative;
+  font-family: vars.$vna-font-family-base;
+  font-weight: vars.$vna-font-weight-medium;
+  border-radius: vars.$vna-radius-md;
+  cursor: pointer;
+  user-select: none;
+  gap: vars.$vna-spacing-2;
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  &:focus-visible {
+    outline: 2px solid vars.$vna-primary-500;
+    outline-offset: 2px;
+  }
+
+  // Sizes
+  &--sm {
+    padding: vars.$vna-spacing-2 vars.$vna-spacing-3;
+    font-size: vars.$vna-font-size-sm;
+    height: 32px;
+  }
+
+  &--md {
+    padding: vars.$vna-spacing-3 vars.$vna-spacing-4;
+    font-size: vars.$vna-font-size-base;
+    height: 40px;
+  }
+
+  &--lg {
+    padding: vars.$vna-spacing-4 vars.$vna-spacing-6;
+    font-size: vars.$vna-font-size-lg;
+    height: 48px;
+  }
+
+  // Variants
+  &--primary {
+    background-color: vars.$vna-primary-600;
+    color: #ffffff;
+    border: 1px solid vars.$vna-primary-600;
+
+    &:hover:not(:disabled) {
+      background-color: vars.$vna-primary-700;
+      border-color: vars.$vna-primary-700;
+    }
+
+    &:active:not(:disabled) {
+      background-color: vars.$vna-primary-800;
+      border-color: vars.$vna-primary-800;
+    }
+  }
+
+  &--secondary {
+    background-color: vars.$vna-secondary-600;
+    color: #ffffff;
+    border: 1px solid vars.$vna-secondary-600;
+
+    &:hover:not(:disabled) {
+      background-color: vars.$vna-secondary-700;
+      border-color: vars.$vna-secondary-700;
+    }
+
+    &:active:not(:disabled) {
+      background-color: vars.$vna-secondary-800;
+      border-color: vars.$vna-secondary-800;
+    }
+  }
+
+  &--outline {
+    background-color: transparent;
+    color: vars.$vna-primary-600;
+    border: 1px solid vars.$vna-primary-600;
+
+    &:hover:not(:disabled) {
+      background-color: vars.$vna-primary-50;
+    }
+
+    &:active:not(:disabled) {
+      background-color: vars.$vna-primary-100;
+    }
+  }
+
+  &--ghost {
+    background-color: transparent;
+    color: vars.$vna-gray-700;
+    border: 1px solid transparent;
+
+    &:hover:not(:disabled) {
+      background-color: vars.$vna-gray-100;
+    }
+
+    &:active:not(:disabled) {
+      background-color: vars.$vna-gray-200;
+    }
+  }
+
+  &--full-width {
+    width: 100%;
+  }
+
+  // Loading state
+  &--loading {
+    pointer-events: none;
+
+    .vna-button__text {
+      opacity: 0;
+    }
+  }
+
+  &__spinner {
+    position: absolute;
+    @include mixins.vna-flex-center;
+  }
+
+  &__spinner-icon {
+    width: 20px;
+    height: 20px;
+    animation: vna-spin 1s linear infinite;
+  }
+
+  &__spinner-circle {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 3;
+    stroke-dasharray: 50;
+    stroke-dashoffset: 25;
+  }
+
+  &__icon {
+    @include mixins.vna-flex-center;
+    flex-shrink: 0;
+
+    &--left {
+      margin-right: -#{vars.$vna-spacing-1};
+    }
+
+    &--right {
+      margin-left: -#{vars.$vna-spacing-1};
+    }
+
+    svg {
+      width: 1em;
+      height: 1em;
+    }
+  }
+}
+
+@keyframes vna-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
