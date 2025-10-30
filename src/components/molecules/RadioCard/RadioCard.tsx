@@ -1,18 +1,37 @@
 import React from 'react';
 import { Icon, IconProps } from '@atoms/Icon';
-import { Text } from '@atoms/Text';
+import { VnaAvatar } from '@atoms/VnaAvatar';
+import { VnaRadioButton } from '@atoms/VnaRadioButton';
 import './RadioCard.scss';
 
 export interface RadioCardProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'type'> {
-  icon: IconProps['name'];
+  icon?: IconProps['name'];
+  avatarSrc?: string;
+  avatarName?: string;
+  avatarSize?: 'sm' | 'md' | 'lg';
   label: string;
   description?: string;
   value: string;
   name: string;
+  backgroundImage?: string;
 }
 
 export const RadioCard = React.forwardRef<HTMLInputElement, RadioCardProps>(
-  ({ icon, label, description, value, name, checked, className = '', ...props }, ref) => {
+  ({
+    icon,
+    avatarSrc,
+    avatarName,
+    avatarSize = 'md',
+    label,
+    description,
+    value,
+    name,
+    checked,
+    className = '',
+    backgroundImage,
+    onChange,
+    ...props
+  }, ref) => {
     const radioId = `vna-radio-card-${value}-${Math.random().toString(36).substr(2, 9)}`;
 
     const wrapperClasses = [
@@ -24,8 +43,18 @@ export const RadioCard = React.forwardRef<HTMLInputElement, RadioCardProps>(
       .filter(Boolean)
       .join(' ');
 
+    const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+      if (!props.disabled && onChange) {
+        onChange(e);
+      }
+    };
+
+    const wrapperStyle = backgroundImage
+      ? ({ '--radio-card-bg-image': `url(${backgroundImage})` } as React.CSSProperties)
+      : undefined;
+
     return (
-      <label htmlFor={radioId} className={wrapperClasses}>
+      <label htmlFor={radioId} className={wrapperClasses} style={wrapperStyle}>
         <input
           ref={ref}
           type="radio"
@@ -34,34 +63,44 @@ export const RadioCard = React.forwardRef<HTMLInputElement, RadioCardProps>(
           name={name}
           checked={checked}
           className="vna-radio-card__input"
+          onChange={handleChange}
           {...props}
         />
 
         <div className="vna-radio-card__content">
           <div className="vna-radio-card__icon-wrapper">
-            <Icon name={icon} size="lg" color={checked ? 'primary' : 'gray'} />
+            {/* Render Avatar if avatar props provided, otherwise render Icon */}
+            {(avatarSrc || avatarName) ? (
+              <VnaAvatar
+                src={avatarSrc}
+                name={avatarName || label}
+                size={avatarSize}
+              />
+            ) : icon ? (
+              <Icon name={icon} size="lg" color={checked ? 'primary' : 'gray'} />
+            ) : null}
           </div>
 
           <div className="vna-radio-card__text">
             {description && (
-              <Text as="span" size="xs" color="gray" className="vna-radio-card__description">
+              <span className="vna-radio-card__description">
                 {description}
-              </Text>
+              </span>
             )}
-            <Text
-              as="span"
-              size="base"
-              weight="medium"
-              color={checked ? 'primary' : 'gray'}
-              className="vna-radio-card__label"
-            >
+            <span className="vna-radio-card__label">
               {label}
-            </Text>
+            </span>
           </div>
         </div>
 
         <div className="vna-radio-card__radio">
-          <span className="vna-radio-card__radio-indicator" />
+          <VnaRadioButton
+            checked={!!checked}
+            name={name}
+            disabled={props.disabled}
+            showLabel={false}
+            onChange={() => {}} // Handled by parent input
+          />
         </div>
       </label>
     );

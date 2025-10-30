@@ -1,0 +1,56 @@
+:root {
+  --color-border-main-primary-press: #99C3CE;
+  --color-bg-brand-01-secondary-hover: #7AB3C1;
+  --color-bg-brand-01-primary: #0066A1;
+  --color-bg-brand-01-secondary: #0080CC;
+  --color-border-main-primary: #D1D5DB;
+  --color-icon-main-white: #ffffff;
+  --color-content-main-bg-white-primary: #111827;
+  --font-open-sans: 'Inter', system-ui, sans-serif;
+}
+
+.vna-radio-button {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  user-select: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &--disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+
+  &__indicator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    transition: border 0.2s ease, background 0.2s ease;
+  }
+}
+
+// Utility classes for visually hidden
+.vna-absolute {
+  position: absolute;
+}
+
+.vna-w-\[24px\] {
+  width: 24px;
+}
+
+.vna-h-\[24px\] {
+  height: 24px;
+}
+
+.vna-opacity-0 {
+  opacity: 0;
+}
+
+.vna-pointer-events-none {
+  pointer-events: none;
+}

@@ -7,6 +7,7 @@ import './MilesConversionPage.scss';
 
 export const MilesConversionPage: React.FC = () => {
   const [conversionType, setConversionType] = useState('miles');
+  const [selectedUser, setSelectedUser] = useState('user1');
 
   const conversionOptions = [
     {
@@ -78,6 +79,43 @@ export const MilesConversionPage: React.FC = () => {
                 />
               )}
             </RadioGroup>
+          </div>
+
+          {/* User Selection Section */}
+          <div className="vna-miles-conversion-page__section">
+            <Text as="h2" size="lg" weight="semibold" className="vna-miles-conversion-page__section-title">
+              Chọn người nhận
+            </Text>
+
+            <div className="vna-miles-conversion-page__user-list">
+              <RadioCard
+                avatarName="Nguyễn Văn An"
+                label="Nguyễn Văn An"
+                description="nguyen.van.an@vna.com"
+                value="user1"
+                checked={selectedUser === 'user1'}
+                onChange={() => setSelectedUser('user1')}
+                name="user-selection"
+              />
+              <RadioCard
+                avatarName="Trần Thị Bình"
+                label="Trần Thị Bình"
+                description="tran.thi.binh@vna.com"
+                value="user2"
+                checked={selectedUser === 'user2'}
+                onChange={() => setSelectedUser('user2')}
+                name="user-selection"
+              />
+              <RadioCard
+                avatarName="Lê Minh Cường"
+                label="Lê Minh Cường"
+                description="le.minh.cuong@vna.com"
+                value="user3"
+                checked={selectedUser === 'user3'}
+                onChange={() => setSelectedUser('user3')}
+                name="user-selection"
+              />
+            </div>
           </div>
 
           {/* Current Selection Display */}

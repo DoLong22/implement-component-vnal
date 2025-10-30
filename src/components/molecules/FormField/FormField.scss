@@ -1,9 +1,7 @@
-@use '@styles/variables' as vars;
-
 .vna-form-field {
   display: flex;
   flex-direction: column;
-  gap: vars.$vna-spacing-2;
+  gap: 8px;
 
   &__label {
     display: block;
@@ -11,12 +9,12 @@
   }
 
   &__required {
-    color: vars.$vna-error;
-    margin-left: vars.$vna-spacing-1;
+    color: #EF4444;
+    margin-left: 4px;
   }
 
   &__helper {
     display: block;
-    margin-top: -#{vars.$vna-spacing-1};
+    margin-top: -4px;
   }
 }

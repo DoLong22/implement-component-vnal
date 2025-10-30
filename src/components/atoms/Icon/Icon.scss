@@ -1,10 +1,8 @@
-@use '@styles/variables' as vars;
-@use '@styles/mixins' as mixins;
-
 .vna-icon {
-  @include mixins.vna-flex-center;
-  flex-shrink: 0;
   display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 
   // Sizes
   &--sm {
@@ -24,15 +22,15 @@
 
   // Colors
   &--primary {
-    color: vars.$vna-primary-600;
+    color: #0066A1;
   }
 
   &--secondary {
-    color: vars.$vna-secondary-600;
+    color: #7C3AED;
   }
 
   &--gray {
-    color: vars.$vna-gray-600;
+    color: #4B5563;
   }
 
   &--inherit {

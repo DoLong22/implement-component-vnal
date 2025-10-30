@@ -1,49 +1,46 @@
-@use '@styles/variables' as vars;
-@use '@styles/mixins' as mixins;
-
 .vna-miles-conversion-page {
   min-height: calc(100vh - 64px);
-  background-color: vars.$vna-gray-50;
-  padding: vars.$vna-spacing-4 0;
+  background-color: #F9FAFB;
+  padding: 16px 0;
 
-  @include mixins.vna-respond-to('md') {
-    padding: vars.$vna-spacing-8 0;
+  @media (min-width: 768px) {
+    padding: 32px 0;
   }
 
   &__header {
-    margin-bottom: vars.$vna-spacing-4;
+    margin-bottom: 16px;
 
-    @include mixins.vna-respond-to('md') {
-      margin-bottom: vars.$vna-spacing-6;
+    @media (min-width: 768px) {
+      margin-bottom: 24px;
     }
 
     h1 {
-      font-size: vars.$vna-font-size-2xl;
+      font-size: 24px;
 
-      @include mixins.vna-respond-to('md') {
-        font-size: vars.$vna-font-size-3xl;
+      @media (min-width: 768px) {
+        font-size: 30px;
       }
     }
   }
 
   &__loyalty-card {
-    margin-bottom: vars.$vna-spacing-6;
+    margin-bottom: 24px;
 
-    @include mixins.vna-respond-to('md') {
-      margin-bottom: vars.$vna-spacing-8;
+    @media (min-width: 768px) {
+      margin-bottom: 32px;
     }
   }
 
   &__card-placeholder {
-    background: linear-gradient(135deg, vars.$vna-primary-500 0%, vars.$vna-primary-700 100%);
-    padding: vars.$vna-spacing-5;
-    border-radius: vars.$vna-radius-lg;
+    background: linear-gradient(135deg, #0080CC 0%, #0066A1 100%);
+    padding: 20px;
+    border-radius: 12px;
     color: #ffffff;
-    box-shadow: vars.$vna-shadow-lg;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
 
-    @include mixins.vna-respond-to('md') {
-      padding: vars.$vna-spacing-8;
-      border-radius: vars.$vna-radius-xl;
+    @media (min-width: 768px) {
+      padding: 32px;
+      border-radius: 16px;
     }
 
     .vna-text {
@@ -53,39 +50,45 @@
 
   &__section {
     background-color: #ffffff;
-    padding: vars.$vna-spacing-4;
-    border-radius: vars.$vna-radius-lg;
-    margin-bottom: vars.$vna-spacing-4;
-    box-shadow: vars.$vna-shadow-sm;
+    padding: 16px;
+    border-radius: 12px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
 
-    @include mixins.vna-respond-to('md') {
-      padding: vars.$vna-spacing-6;
-      border-radius: vars.$vna-radius-xl;
-      margin-bottom: vars.$vna-spacing-6;
+    @media (min-width: 768px) {
+      padding: 24px;
+      border-radius: 16px;
+      margin-bottom: 24px;
     }
   }
 
   &__section-title {
-    margin-bottom: vars.$vna-spacing-3;
-    color: vars.$vna-gray-900;
-    font-size: vars.$vna-font-size-lg;
+    margin-bottom: 12px;
+    color: #111827;
+    font-size: 18px;
 
-    @include mixins.vna-respond-to('md') {
-      margin-bottom: vars.$vna-spacing-4;
-      font-size: vars.$vna-font-size-xl;
+    @media (min-width: 768px) {
+      margin-bottom: 16px;
+      font-size: 20px;
     }
+  }
+
+  &__user-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
   }
 
   &__current-selection {
     background-color: #ffffff;
-    padding: vars.$vna-spacing-3;
-    border-radius: vars.$vna-radius-md;
+    padding: 12px;
+    border-radius: 8px;
     text-align: center;
-    box-shadow: vars.$vna-shadow-sm;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
 
-    @include mixins.vna-respond-to('md') {
-      padding: vars.$vna-spacing-4;
-      border-radius: vars.$vna-radius-lg;
+    @media (min-width: 768px) {
+      padding: 16px;
+      border-radius: 12px;
     }
   }
 }

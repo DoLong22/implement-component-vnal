@@ -1,74 +1,72 @@
-@use '@styles/variables' as vars;
-
 .vna-text {
   margin: 0;
-  font-family: vars.$vna-font-family-base;
+  font-family: 'Inter', system-ui, sans-serif;
 
   // Sizes
   &--xs {
-    font-size: vars.$vna-font-size-xs;
+    font-size: 12px;
   }
 
   &--sm {
-    font-size: vars.$vna-font-size-sm;
+    font-size: 14px;
   }
 
   &--base {
-    font-size: vars.$vna-font-size-base;
+    font-size: 16px;
   }
 
   &--lg {
-    font-size: vars.$vna-font-size-lg;
+    font-size: 18px;
   }
 
   &--xl {
-    font-size: vars.$vna-font-size-xl;
+    font-size: 20px;
   }
 
   // Weights
   &--light {
-    font-weight: vars.$vna-font-weight-light;
+    font-weight: 300;
   }
 
   &--normal {
-    font-weight: vars.$vna-font-weight-normal;
+    font-weight: 400;
   }
 
   &--medium {
-    font-weight: vars.$vna-font-weight-medium;
+    font-weight: 500;
   }
 
   &--semibold {
-    font-weight: vars.$vna-font-weight-semibold;
+    font-weight: 600;
   }
 
   &--bold {
-    font-weight: vars.$vna-font-weight-bold;
+    font-weight: 700;
   }
 
   // Colors
   &--primary {
-    color: vars.$vna-primary-600;
+    color: #0066A1;
   }
 
   &--secondary {
-    color: vars.$vna-secondary-600;
+    color: #7C3AED;
   }
 
   &--gray {
-    color: vars.$vna-gray-700;
+    color: #374151;
   }
 
   &--success {
-    color: vars.$vna-success;
+    color: #10B981;
   }
 
   &--warning {
-    color: vars.$vna-warning;
+    color: #F59E0B;
   }
 
   &--error {
-    color: vars.$vna-error;
+    color: #EF4444;
   }
 
   // Alignment

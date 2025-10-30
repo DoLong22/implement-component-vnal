@@ -26,7 +26,7 @@ export const Icon: React.FC<IconProps> = ({
   return (
     <span className={classes}>
       <img
-        src={`/src/assets/icons/${name}.svg`}
+        src={`/icons/${name}.svg`}
         alt={name}
         className="vna-icon__image"
       />

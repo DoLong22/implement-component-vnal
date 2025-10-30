@@ -1,6 +1,3 @@
-@use '@styles/variables' as vars;
-@use '@styles/mixins' as mixins;
-
 .vna-input-wrapper {
   position: relative;
   display: inline-flex;
@@ -11,19 +8,19 @@
   }
 
   &--has-left-icon .vna-input {
-    padding-left: vars.$vna-spacing-10;
+    padding-left: 40px;
   }
 
   &--has-right-icon .vna-input {
-    padding-right: vars.$vna-spacing-10;
+    padding-right: 40px;
   }
 
   &--error .vna-input {
-    border-color: vars.$vna-error;
+    border-color: #EF4444;
 
     &:focus {
-      border-color: vars.$vna-error;
-      box-shadow: 0 0 0 3px rgba(vars.$vna-error, 0.1);
+      border-color: #EF4444;
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
     }
   }
 
@@ -36,49 +33,51 @@
 .vna-input {
   width: 100%;
   height: 40px;
-  padding: vars.$vna-spacing-3 vars.$vna-spacing-4;
-  font-family: vars.$vna-font-family-base;
-  font-size: vars.$vna-font-size-base;
-  line-height: vars.$vna-line-height-normal;
-  color: vars.$vna-gray-900;
+  padding: 12px 16px;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #111827;
   background-color: #ffffff;
-  border: 1px solid vars.$vna-gray-300;
-  border-radius: vars.$vna-radius-md;
-  @include mixins.vna-transition(border-color, box-shadow);
+  border: 1px solid #D1D5DB;
+  border-radius: 8px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 
   &::placeholder {
-    color: vars.$vna-gray-400;
+    color: #9CA3AF;
   }
 
   &:hover:not(:disabled) {
-    border-color: vars.$vna-gray-400;
+    border-color: #9CA3AF;
   }
 
   &:focus {
     outline: none;
-    border-color: vars.$vna-primary-500;
-    box-shadow: 0 0 0 3px rgba(vars.$vna-primary-500, 0.1);
+    border-color: #0080CC;
+    box-shadow: 0 0 0 3px rgba(0, 128, 204, 0.1);
   }
 
   &:disabled {
     cursor: not-allowed;
-    background-color: vars.$vna-gray-50;
+    background-color: #F9FAFB;
   }
 
   &__icon {
     position: absolute;
     top: 0;
-    @include mixins.vna-flex-center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     height: 40px;
-    color: vars.$vna-gray-400;
+    color: #9CA3AF;
     pointer-events: none;
 
     &--left {
-      left: vars.$vna-spacing-3;
+      left: 12px;
     }
 
     &--right {
-      right: vars.$vna-spacing-3;
+      right: 12px;
     }
 
     svg {
@@ -89,8 +88,8 @@
 
   &__error {
     display: block;
-    margin-top: vars.$vna-spacing-1;
-    font-size: vars.$vna-font-size-sm;
-    color: vars.$vna-error;
+    margin-top: 4px;
+    font-size: 14px;
+    color: #EF4444;
   }
 }

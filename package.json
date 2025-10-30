@@ -14,6 +14,7 @@
   "license": "ISC",
   "description": "React project with Atomic Design pattern, TypeScript, SCSS, and Tailwind CSS",
   "dependencies": {
+    "antd": "^5.27.6",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   },

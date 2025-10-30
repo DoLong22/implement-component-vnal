@@ -1,11 +1,8 @@
-@use '@styles/variables' as vars;
-@use '@styles/mixins' as mixins;
-
 .vna-card {
   background-color: #ffffff;
-  border-radius: vars.$vna-radius-lg;
-  border: 1px solid vars.$vna-gray-200;
-  @include mixins.vna-transition(box-shadow, transform);
+  border-radius: 12px;
+  border: 1px solid #E5E7EB;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
 
   // Padding variants
   &--padding-none {
@@ -13,15 +10,15 @@
   }
 
   &--padding-sm {
-    padding: vars.$vna-spacing-3;
+    padding: 12px;
   }
 
   &--padding-md {
-    padding: vars.$vna-spacing-4;
+    padding: 16px;
   }
 
   &--padding-lg {
-    padding: vars.$vna-spacing-6;
+    padding: 24px;
   }
 
   // Shadow variants
@@ -30,20 +27,20 @@
   }
 
   &--shadow-sm {
-    box-shadow: vars.$vna-shadow-sm;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
   }
 
   &--shadow-md {
-    box-shadow: vars.$vna-shadow-md;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
   }
 
   &--shadow-lg {
-    box-shadow: vars.$vna-shadow-lg;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
   }
 
   // Interactive states
   &--hoverable:hover {
-    box-shadow: vars.$vna-shadow-lg;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
     transform: translateY(-2px);
   }
 
@@ -53,8 +50,8 @@
 
   // Card sections
   &__header {
-    padding-bottom: vars.$vna-spacing-4;
-    border-bottom: 1px solid vars.$vna-gray-200;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #E5E7EB;
 
     &:last-child {
       padding-bottom: 0;
@@ -63,8 +60,8 @@
   }
 
   &__body {
-    padding-top: vars.$vna-spacing-4;
-    padding-bottom: vars.$vna-spacing-4;
+    padding-top: 16px;
+    padding-bottom: 16px;
 
     &:first-child {
       padding-top: 0;
@@ -76,8 +73,8 @@
   }
 
   &__footer {
-    padding-top: vars.$vna-spacing-4;
-    border-top: 1px solid vars.$vna-gray-200;
+    padding-top: 16px;
+    border-top: 1px solid #E5E7EB;
 
     &:first-child {
       padding-top: 0;

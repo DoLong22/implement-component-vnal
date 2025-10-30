@@ -1,20 +1,18 @@
-@use '@styles/variables' as vars;
-@use '@styles/mixins' as mixins;
-
 .vna-home-page {
   &__hero {
-    @include mixins.vna-flex-column;
+    display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: vars.$vna-spacing-6;
-    padding: vars.$vna-spacing-20 0;
+    gap: 24px;
+    padding: 80px 0;
   }
 
   &__title {
-    font-size: vars.$vna-font-size-5xl;
-    color: vars.$vna-gray-900;
+    font-size: 48px;
+    color: #111827;
 
-    @include mixins.vna-respond-to('md') {
-      font-size: 4rem;
+    @media (min-width: 768px) {
+      font-size: 64px;
     }
   }
 
@@ -24,30 +22,30 @@
 
   &__actions {
     display: flex;
-    gap: vars.$vna-spacing-4;
-    margin-top: vars.$vna-spacing-4;
+    gap: 16px;
+    margin-top: 16px;
 
-    @include mixins.vna-respond-to('sm') {
+    @media (min-width: 640px) {
       flex-direction: row;
     }
   }
 
   &__features {
-    padding: vars.$vna-spacing-12 0;
+    padding: 48px 0;
   }
 
   &__features-grid {
     display: grid;
-    gap: vars.$vna-spacing-6;
+    gap: 24px;
     grid-template-columns: 1fr;
 
-    @include mixins.vna-respond-to('md') {
+    @media (min-width: 768px) {
       grid-template-columns: repeat(3, 1fr);
     }
   }
 
   &__feature-title {
-    margin-bottom: vars.$vna-spacing-2;
-    color: vars.$vna-primary-600;
+    margin-bottom: 8px;
+    color: #0066A1;
   }
 }

@@ -1,25 +1,22 @@
-@use '@styles/variables' as vars;
-@use '@styles/mixins' as mixins;
-
 .vna-radio-card {
   position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: vars.$vna-spacing-3;
-  gap: vars.$vna-spacing-2;
+  padding: 12px;
+  gap: 8px;
   isolation: isolate;
-  border-radius: vars.$vna-radius-lg;
+  border-radius: 16px;
   cursor: pointer;
   overflow: hidden;
   min-height: 70px;
-  @include mixins.vna-transition(border-color, box-shadow);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 
   // Tablet and up
-  @include mixins.vna-respond-to('md') {
+  @media (min-width: 768px) {
     padding: 20px;
     gap: 12px;
-    border-radius: 16px;
+    border-radius: 20px;
     min-height: 84px;
   }
 
@@ -31,9 +28,9 @@
     left: 0;
     right: 0;
     bottom: 0;
-    background-image: url('/images/background-radio-card.jpg');
+    background-image: var(--radio-card-bg-image, url('/images/background-radio-card.jpg'));
     background-size: cover;
-    background-position: center;
+    background-position: center 40%;
     background-repeat: no-repeat;
     z-index: -2;
   }
@@ -46,9 +43,9 @@
     left: 0;
     right: 0;
     bottom: 0;
-    background-color: rgba(242, 247, 249, 0.85);
+    background-color: rgba(242, 247, 249, 0.95);
     z-index: -1;
-    @include mixins.vna-transition(background-color);
+    transition: background-color 0.2s ease;
   }
 
   // Default state (unchecked)
@@ -58,7 +55,7 @@
     border-color: #99C3CE;
 
     &::after {
-      background-color: rgba(229, 240, 243, 0.85);
+      background-color: rgba(229, 240, 243, 0.95);
     }
   }
 
@@ -66,7 +63,7 @@
     border: 2px solid #99C3CE;
 
     &::after {
-      background-color: rgba(204, 225, 231, 0.85);
+      background-color: rgba(204, 225, 231, 0.95);
     }
 
     &:hover {
@@ -89,28 +86,37 @@
   &__content {
     display: flex;
     align-items: center;
-    gap: vars.$vna-spacing-2;
+    gap: 8px;
     flex: 1;
     position: relative;
     z-index: 1;
 
-    @include mixins.vna-respond-to('md') {
+    @media (min-width: 768px) {
       gap: 12px;
     }
   }
 
   &__icon-wrapper {
-    @include mixins.vna-flex-center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     width: 40px;
     height: 40px;
-    background-color: #ffffff;
-    border-radius: vars.$vna-radius-md;
+    background-color: transparent;
+    border-radius: 12px;
     flex-shrink: 0;
 
-    @include mixins.vna-respond-to('md') {
+    @media (min-width: 768px) {
       width: 48px;
       height: 48px;
-      border-radius: vars.$vna-radius-lg;
+      border-radius: 16px;
+    }
+
+    // Ensure SVG icons fill the space properly
+    img, svg {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
     }
   }
 
@@ -121,63 +127,47 @@
     flex: 1;
     min-width: 0; // Allow text to shrink
 
-    @include mixins.vna-respond-to('md') {
-      gap: vars.$vna-spacing-1;
+    @media (min-width: 768px) {
+      gap: 4px;
     }
   }
 
   &__description {
     line-height: 1.2;
-    font-size: 0.6875rem; // 11px on mobile
+    font-size: 11px; // 11px on mobile
+    color: #6B7280;
 
-    @include mixins.vna-respond-to('md') {
-      font-size: vars.$vna-font-size-xs; // 12px on tablet+
+    @media (min-width: 768px) {
+      font-size: 12px; // 12px on tablet+
     }
   }
 
   &__label {
     line-height: 1.3;
-    font-size: 0.875rem; // 14px on mobile
+    font-size: 14px; // 14px on mobile
+    font-weight: 500;
+    color: #4B5563;
 
-    @include mixins.vna-respond-to('md') {
-      font-size: vars.$vna-font-size-base; // 16px on tablet+
+    @media (min-width: 768px) {
+      font-size: 16px; // 16px on tablet+
+    }
+
+    .vna-radio-card--checked & {
+      color: #0066A1;
     }
   }
 
   &__radio {
-    @include mixins.vna-flex-center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     flex-shrink: 0;
     position: relative;
     z-index: 1;
-  }
 
-  &__radio-indicator {
-    width: 20px;
-    height: 20px;
-    border: 2px solid vars.$vna-gray-300;
-    border-radius: 50%;
-    position: relative;
-    @include mixins.vna-transition(border-color, background-color);
-
-    .vna-radio-card--checked & {
-      border-color: vars.$vna-primary-600;
-      background-color: #ffffff;
-
-      &::before {
-        content: '';
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        width: 10px;
-        height: 10px;
-        border-radius: 50%;
-        background-color: vars.$vna-primary-600;
-      }
-    }
-
-    .vna-radio-card:hover:not(.vna-radio-card--disabled) & {
-      border-color: vars.$vna-primary-500;
+    // VnaRadioButton has its own styling, we just need to ensure it's positioned correctly
+    .vna-radio-button {
+      pointer-events: none; // Prevent double-click handling, label handles it
     }
   }
 }
